@@ -1,0 +1,28 @@
+{
+  "name": "cadence-web",
+  "version": "1.0.0",
+  "description": "Cadence - Web Platform for Event Booking",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "client:dev": "cd apps/client && npm run dev",
+    "vendor:dev": "cd apps/vendor && npm run dev",
+    "client:build": "cd apps/client && npm run build",
+    "vendor:build": "cd apps/vendor && npm run build",
+    "client:preview": "cd apps/client && npm run preview",
+    "vendor:preview": "cd apps/vendor && npm run preview",
+    "build:all": "npm run client:build && npm run vendor:build",
+    "deploy:client": "cd apps/client && wrangler pages publish dist --project-name cadence-client",
+    "deploy:vendor": "cd apps/vendor && wrangler pages publish dist --project-name cadence-vendor",
+    "deploy:all": "npm run build:all && npm run deploy:client && npm run deploy:vendor",
+    "install:all": "npm install && npm install --workspaces"
+  },
+  "workspaces": [
+    "apps/client",
+    "apps/vendor",
+    "packages/shared"
+  ],
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  }
+}
